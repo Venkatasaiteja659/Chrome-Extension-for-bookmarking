@@ -23,9 +23,12 @@ function addBookmarkButton() {
     bookmarkButton.style.height = "30px";
     bookmarkButton.style.width = "30px";
 
-    const askDoubtButton = document.getElementsByClassName("coding_ask_doubt_button__FjwXJ")[0];
+    bookmarkButton.title = "Save to Problem Tracker";
+    bookmarkButton.style.cursor = "pointer";
 
-    askDoubtButton.parentNode.insertAdjacentElement("afterend", bookmarkButton);
+    const layoutButton = document.querySelector('button[aria-label="Change problem layout"]');          //new fix1, replacing the askdoubtButton idea
+    if (!layoutButton) return;
+    layoutButton.parentElement.parentElement.insertAdjacentElement("afterend", bookmarkButton);
 
     bookmarkButton.addEventListener("click", addNewBookmarkHandler);
 }
@@ -35,7 +38,9 @@ async function addNewBookmarkHandler() {
 
     const azProblemUrl = window.location.href;
     const uniqueId = extractUniqueId(azProblemUrl);
-    const problemName = document.getElementsByClassName("Header_resource_heading__cpRp1")[0].innerText;
+    const heading = document.querySelector('#app-layout-scroll h4.font-rubik.text-xl.font-bold');
+    if (!heading) return;
+    const problemName = heading.innerText;
 
     if(currentBookmarks.some((bookmark) => bookmark.id === uniqueId)) return;
 
