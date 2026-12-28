@@ -1,41 +1,50 @@
-# Chrome-Extension-Base-Template
-This is a basic Chrome Extension base template for starting new projects off of initialized with a MIT license.
+ # AZ Problem Tracker
+
+A Manifest V3 Chrome extension for bookmarking and revisiting coding problems on AlgoZenith (MAANG).
 
 ## Features
-- ..
-- ..
-- ..
+- Save problems directly from the problem toolbar.
+- Prevent duplicate bookmarks using problem IDs.
+- Sync bookmarks using Chrome Storage.
+- Open and delete saved problems from the extension popup.
+- Support dynamic page navigation using MutationObserver.
+
+## Recent Improvements (v0.1.1)
+- Restored compatibility with the updated MAANG interface.
+- Separated the bookmark button from the layout control.
+- Added a transparent icon and hover tooltip.
+- Restricted web-accessible assets to maang.in.
 
 ## Author
-First Last
-- [Author Website]()
-- [Author Github]()
-- [Project Repository]()
+Venkata Sai Teja Jakka — Maintainer
+- [GitHub](https://github.com/Venkatasaiteja659)
+- [Project Repository](https://github.com/Venkatasaiteja659/Chrome-Extension-for-bookmarking)
 
 ## Requirements
 ### Knowledge
-- HTML
-- CSS
-- Javascript
-- Chrome API
+- HTML, CSS and JavaScript
+- DOM manipulation
+- Chrome Extension APIs
+
 ### Tools
-- Google Chrome Browser
-- IDE or Text Editor of Your Choice
+- Google Chrome
+- Git
+- VS Code or any text editor
 
 ## Setup Instructions
 ### For Developers
-1. Make a clone of this project, unzipped.
-2. Open Chrome Browser
-3. In a new or blank tab, type in "chrome://extensions/" (without the quotes of course) and click [Enter].
-4. At the top right corner of the page, **enable** "Developer Mode"
-5. Click the button on the page that says "Load Unpacked"
-6. Navigate to your unzipped project folder and select that and hit OK.
-7. You are now ready to start working on the extension! Just make sure you reload after each change you make to see the changes take place.
+1. Clone this repository.
+2. Open `chrome://extensions/` in Chrome.
+3. Enable Developer mode.
+4. Click Load unpacked and select the repository folder.
+5. Reload the extension and refresh the page after modifying its files.
 
 ### For End Users
-1. ...
-2. ...
-3. ...
+1. Download this repository as a ZIP and extract it.
+2. Load the extracted folder using Chrome's Developer mode.
+3. Open any coding problem on maang.in.
+4. Click the bookmark icon beside the layout button.
+5. Open the extension popup to revisit or remove saved problems.
 
 ## License
-Please refer to LICENSE file.
+MIT License. See [LICENSE](LICENSE).
