@@ -39,5 +39,10 @@
     },
     "default_popup": "popup.html",
     "default_title": "AZ Problem Tracker"
-  }
+  },
+  "icons": {
+  "16": "assets/ext-icon.png",
+  "48": "assets/ext-icon.png",
+  "128": "assets/ext-icon.png"
+}
 }
