@@ -8,6 +8,13 @@ A Manifest V3 Chrome extension for bookmarking and revisiting coding problems on
 - Sync bookmarks using Chrome Storage.
 - Open and delete saved problems from the extension popup.
 - Support dynamic page navigation using MutationObserver.
+- Search bookmarks in real time with case-insensitive name matching.
+
+## Recent Improvements (v0.2.0)
+- Added live bookmark search without modifying stored records.
+- Normalized problem IDs by removing query strings, fragments and trailing slashes to prevent duplicate IDs.
+- Added URL-based title extraction as a fallback when the problem heading is unavailable.
+- Fixed the blank popup after deleting the last bookmark by rendering the updated list after a successful storage operation.
 
 ## Recent Improvements (v0.1.1)
 - Restored compatibility with the updated MAANG interface.
