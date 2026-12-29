@@ -8,6 +8,10 @@ const assetsURLMap = {
 
 const bookmarkSection = document.getElementById("bookmarks");
 
+const searchInput = document.getElementById("bookmark-search");
+let allBookmarks = [];
+searchInput.addEventListener("input", () => viewBookmarks(allBookmarks));
+
 document.addEventListener("DOMContentLoaded", () => {
     chrome.storage.sync.get([AZ_PROBLEM_KEY], (data) => {
         const currentBookmarks = data[AZ_PROBLEM_KEY] || [];
@@ -16,15 +20,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function viewBookmarks(bookmarks) {
+    allBookmarks = bookmarks;
+    const query = searchInput.value.trim().toLowerCase();
+    const matches = bookmarks.filter(bookmark =>
+        bookmark.name.toLowerCase().includes(query)
+    );
     bookmarkSection.innerHTML = "";
-
-    if(bookmarks.length === 0) {
-        bookmarkSection.innerHTML = "<i>No Bookmarks to Show</i>";
+    if (matches.length === 0) {
+        bookmarkSection.textContent = bookmarks.length === 0
+            ? "No Bookmarks to Show" : "No matching problems";
         return;
     }
-
-    bookmarks.forEach(bookmark => addNewBookmark(bookmark));
-
+    matches.forEach(bookmark => addNewBookmark(bookmark));
 }
 
 function addNewBookmark(bookmark){
