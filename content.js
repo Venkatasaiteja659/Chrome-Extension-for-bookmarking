@@ -39,8 +39,8 @@ async function addNewBookmarkHandler() {
     const azProblemUrl = window.location.href;
     const uniqueId = extractUniqueId(azProblemUrl);
     const heading = document.querySelector('#app-layout-scroll h4.font-rubik.text-xl.font-bold');
-    if (!heading) return;
-    const problemName = heading.innerText;
+    const fallbackName = uniqueId.replace(/-\d+$/, '').replaceAll('-', ' ');
+    const problemName = heading?.innerText.trim() || fallbackName;
 
     if(currentBookmarks.some((bookmark) => bookmark.id === uniqueId)) return;
 
@@ -57,9 +57,8 @@ async function addNewBookmarkHandler() {
     })
 }
 function extractUniqueId(url) {
-    const start = url.indexOf("problems/") + "problems/".length;
-    const end = url.indexOf("?", start);
-    return end === -1 ? url.substring(start) : url.substring(start, end);
+    const pathname = new URL(url).pathname;
+    return pathname.slice('/problems/'.length).replace(/\/+$/, '');
 }
 
 function getCurrentBookmarks() {
