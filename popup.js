@@ -74,6 +74,12 @@ function deleteItemFromStorage(idToRemove){
     chrome.storage.sync.get([AZ_PROBLEM_KEY], (data) => {
         const currentBookmarks = data[AZ_PROBLEM_KEY] || [];
         const updatedBookmarks = currentBookmarks.filter((bookmark) => bookmark.id !== idToRemove);
-        chrome.storage.sync.set({AZ_PROBLEM_KEY : updatedBookmarks});
+        chrome.storage.sync.set({AZ_PROBLEM_KEY: updatedBookmarks}, () => {
+    if (chrome.runtime.lastError) {
+        console.error(chrome.runtime.lastError.message);
+        return;
+    }
+    viewBookmarks(updatedBookmarks);
+    });
     })
 }
